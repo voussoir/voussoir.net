@@ -295,9 +295,9 @@ def spambot_argparse(args):
             #     break
 
             log.info(f'Moving message {message.article_id} to Trash.')
-            client.move([message.uid], 'Trash')
             spamcontent = spamcontent.replace(belowline, belowline + '\n\n' + spamarticle)
-            spamfile.write('w', spamcontent)
+            spamfile.write('w', spamcontent, encoding='utf-8')
+            client.move([message.uid], 'Trash')
             # break
 
     return 0
