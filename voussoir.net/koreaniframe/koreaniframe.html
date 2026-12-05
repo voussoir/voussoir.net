@@ -72,23 +72,23 @@ code { font-family: monospace; }
     /*color: var(--color_text_highlight);*/
 }
 
-details
+body > details
 {
     min-width: 0;
     justify-self: stretch;
 }
-details[open]
+body > details[open]
 {
     height: 95vh;
 }
-summary
+body > details > summary
 {
     position: relative;
     font-size: 16pt;
     margin-left: 10%;
     margin-right: 10%;
 }
-summary a
+body > details > summary a
 {
     position: absolute;
     right: 0;
@@ -148,8 +148,16 @@ iframe
         <summary><span>한자사전</span><a>🔗</a></summary>
     </details>
 
-    <details id="details_images" data-urltemplate="https://www.bing.com/images/search?q={query}">
-        <summary><span>이미지</span><a>🔗</a></summary>
+    <details id="details_naverimages" data-urltemplate="https://m.search.naver.com/search.naver?where=m_image&query={query}">
+        <summary><span>네이버 이미지</span><a>🔗</a></summary>
+    </details>
+
+    <details id="details_googleimages" data-urltemplate="https://google.com/search?q={query}&udm=2">
+        <summary><span>구글 이미지</span><a>🔗</a></summary>
+    </details>
+
+    <details id="details_bingimages" data-urltemplate="https://www.bing.com/images/search?q={query}">
+        <summary><span>빙 이미지</span><a>🔗</a></summary>
     </details>
 
     <details id="details_papago" data-urltemplate="https://papago.naver.com/?sl=ko&tl=en&text={query}">
@@ -160,8 +168,57 @@ iframe
     <dialog id="whatisthis_dialog" popover>
         <h2>이거 뭔데?</h2>
         <p>This page provides iframes to a few of Naver's dictionaries so that I can cross-reference them without opening multiple tabs or going back and forth.</p>
-        <p>The image search frame is Bing because both Naver and Google block iframes on their search domain. ㅠㅠ</p>
         <p>My Anki cards contain a link to this page so I can research a word while studying.</p>
+        <p>Some websites do not want to be iframed. You may need to install a browser extension and set <code>frame-ancestors</code> to <code>*</code>. Also, ensure that third-party cookies are enabled.</p>
+        <details style="max-height:16em; overflow-y:auto;">
+            <summary>Sample <a href="https://github.com/daanklijn/modheader-v2">ModHeader v2</a> rule</summary>
+            <pre>
+{
+    "modheader": 2,
+    "exportedAt": "2026-12-05T13:39:47.887Z",
+    "profiles": [
+        {
+            "badge": 1,
+            "color": "#4f46e5",
+            "enabled": true,
+            "filters": [],
+            "id": "55dc83b0-a4c3-44da-ae0b-3e45a4478b39",
+            "name": "Allow iFrames",
+            "paused": false,
+            "sections": {
+                "cookie": {
+                    "enabled": true,
+                    "rules": []
+                },
+                "csp": {
+                    "enabled": true,
+                    "rules": [
+                        {
+                            "enabled": true,
+                            "id": "4fffa483-07cf-44ff-a224-6d9eed6df6ea",
+                            "name": "frame-ancestors",
+                            "value": "*"
+                        }
+                    ]
+                },
+                "redirect": {
+                    "enabled": true,
+                    "rules": []
+                },
+                "request": {
+                    "enabled": true,
+                    "rules": []
+                },
+                "response": {
+                    "enabled": true,
+                    "rules": []
+                }
+            }
+        }
+    ]
+}
+            </pre>
+        </details>
     </dialog>
 </body>
 
@@ -202,7 +259,7 @@ function set_query(new_query)
     params.set("q", QUERY);
     const newurl = window.location.origin + window.location.pathname + "?" + params.toString();
     window.history.replaceState(null, document.title, newurl);
-    for (const details of Array.from(document.getElementsByTagName("details")))
+    for (const details of Array.from(document.querySelectorAll("details[data-urltemplate]")))
     {
         details.dataset.url = details.dataset.urltemplate.replace("{query}", QUERY);
         const anchor = details.querySelector("summary a");
@@ -214,7 +271,7 @@ function set_query(new_query)
 
 function reset_iframes()
 {
-    for (const iframe of Array.from(document.getElementsByTagName("iframe")))
+    for (const iframe of document.querySelectorAll("details iframe"))
     {
         if (iframe.closest("details").dataset.persistent)
         {
