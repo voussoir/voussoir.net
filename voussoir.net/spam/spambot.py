@@ -275,7 +275,7 @@ def fetch_messages(client):
 
 def spambot_argparse(args):
     spamfile = pathclass.Path(spambot_credentials.SPAMFILE_PATH)
-    spamcontent = spamfile.read('r')
+    spamcontent = spamfile.read('r', encoding='utf-8')
     belowline = '<!-- new items below this line -->'
 
     client = imapclient.IMAPClient(host=spambot_credentials.HOSTNAME)
