@@ -389,11 +389,11 @@ class Video:
         '''
 
     def s3_upload(self):
-        if True or not self.small_exists:
+        if not self.small_exists:
             log.info('Uploading %s.', self.small_key)
             bucket.upload_fileobj(self.make_thumbnail(SIZE_SMALL), self.small_key)
 
-        if True or not self.tiny_exists:
+        if not self.tiny_exists:
             log.info('Uploading %s.', self.tiny_key)
             bucket.upload_fileobj(self.make_thumbnail(SIZE_TINY), self.tiny_key)
 
