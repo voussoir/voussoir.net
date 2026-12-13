@@ -279,7 +279,7 @@ function reset_iframes()
         }
         iframe.remove();
     }
-    for (const details of Array.from(document.getElementsByTagName("details")))
+    for (const details of Array.from(document.querySelectorAll("details[data-urltemplate]")))
     {
         make_iframe(details);
     }
@@ -296,6 +296,10 @@ function make_iframe(details)
         return;
     }
     if (QUERY === "")
+    {
+        return;
+    }
+    if (! details.dataset.url)
     {
         return;
     }
